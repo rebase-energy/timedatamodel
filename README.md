@@ -56,10 +56,12 @@ import pandas as pd
 from timedatamodel import TimeSeries, Frequency
 
 # --- Univariate series from a pandas DataFrame ---
-df = pd.DataFrame({
-    "valid_time": pd.date_range("2024-01-01", periods=24, freq="h", tz="UTC"),
-    "value": [100.0 + i * 2.5 for i in range(24)],
-})
+df = pd.DataFrame(
+    {
+        "valid_time": pd.date_range("2024-01-01", periods=24, freq="h", tz="UTC"),
+        "value": [100.0 + i * 2.5 for i in range(24)],
+    }
+)
 
 ts = TimeSeries.from_pandas(
     df,
@@ -86,11 +88,11 @@ print(ts)
 ts_kw = ts.convert_unit("kW")
 
 # --- Format conversions ---
-df_pd  = ts.to_pandas()       # pd.DataFrame with datetime index
-df_pl  = ts.to_polars()       # pl.DataFrame
-cols   = ts.to_list()         # dict[str, list] — column-oriented
-arr    = ts.to_numpy()        # dict[str, np.ndarray] — column-oriented (requires numpy)
-tbl    = ts.to_pyarrow()      # pa.Table (requires pyarrow)
+df_pd = ts.to_pandas()  # pd.DataFrame with datetime index
+df_pl = ts.to_polars()  # pl.DataFrame
+cols = ts.to_list()  # dict[str, list] — column-oriented
+arr = ts.to_numpy()  # dict[str, np.ndarray] — column-oriented (requires numpy)
+tbl = ts.to_pyarrow()  # pa.Table (requires pyarrow)
 ```
 
 ---

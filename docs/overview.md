@@ -24,10 +24,12 @@ and one or more timestamp columns whose layout is determined by the inferred `Da
 import pandas as pd
 from timedatamodel import TimeSeries, Frequency
 
-df = pd.DataFrame({
-    "valid_time": pd.date_range("2024-01-01", periods=48, freq="h", tz="UTC"),
-    "value": [float(i) for i in range(48)],
-})
+df = pd.DataFrame(
+    {
+        "valid_time": pd.date_range("2024-01-01", periods=48, freq="h", tz="UTC"),
+        "value": [float(i) for i in range(48)],
+    }
+)
 
 ts = TimeSeries.from_pandas(
     df,
