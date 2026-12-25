@@ -8,12 +8,10 @@
 import pandas as pd
 from timedatamodel import TimeSeries, Frequency
 
-df = pd.DataFrame(
-    {
-        "valid_time": pd.date_range("2024-01-01", periods=24, freq="h", tz="UTC"),
-        "value": [float(i) for i in range(24)],
-    }
-)
+df = pd.DataFrame({
+    "valid_time": pd.date_range("2024-01-01", periods=24, freq="h", tz="UTC"),
+    "value": [float(i) for i in range(24)],
+})
 
 ts = TimeSeries.from_pandas(
     df,
@@ -29,12 +27,12 @@ ts = TimeSeries.from_pandas(
 import polars as pl
 from timedatamodel import TimeSeries, Frequency
 
-df = pl.DataFrame(
-    {
-        "valid_time": pl.Series(pd.date_range("2024-01-01", periods=24, freq="h", tz="UTC")),
-        "value": [float(i) for i in range(24)],
-    }
-)
+df = pl.DataFrame({
+    "valid_time": pl.Series(
+        pd.date_range("2024-01-01", periods=24, freq="h", tz="UTC")
+    ),
+    "value": [float(i) for i in range(24)],
+})
 
 ts = TimeSeries.from_polars(
     df,
@@ -48,7 +46,7 @@ ts = TimeSeries.from_polars(
 
 ```python
 first_six = ts.head(6)
-last_six = ts.tail(6)
+last_six  = ts.tail(6)
 ```
 
 ## Unit conversion
@@ -65,15 +63,15 @@ All export methods return the **full table** (all columns including timestamps).
 
 ```python
 # Always available (polars is the base dependency)
-df_pl = ts.to_polars()  # pl.DataFrame
-cols = ts.to_list()  # dict[str, list] — column-oriented, datetime objects for timestamps
+df_pl  = ts.to_polars()       # pl.DataFrame
+cols   = ts.to_list()         # dict[str, list] — column-oriented, datetime objects for timestamps
 
 # Optional dependencies — raises ImportError with install hint if not present
-arr = ts.to_numpy()  # dict[str, np.ndarray] — column-oriented; requires numpy
+arr = ts.to_numpy()    # dict[str, np.ndarray] — column-oriented; requires numpy
 tbl = ts.to_pyarrow()  # pa.Table; requires pyarrow
 
 # Pandas interop (requires timedatamodel[pandas])
-df = ts.to_pandas()  # DatetimeTZDtype index per shape
+df = ts.to_pandas()    # DatetimeTZDtype index per shape
 ```
 
 `to_pandas()` restores the conventional index per shape — see the [API reference](api.md).
@@ -83,15 +81,15 @@ Each export format has a matching constructor:
 ```python
 ts = TimeSeries.from_polars(df_pl, ...)
 ts = TimeSeries.from_list(cols, ...)
-ts = TimeSeries.from_numpy(arr, ...)  # requires numpy
+ts = TimeSeries.from_numpy(arr, ...)    # requires numpy
 ts = TimeSeries.from_pyarrow(tbl, ...)  # requires pyarrow
-ts = TimeSeries.from_pandas(df, ...)  # requires pandas
+ts = TimeSeries.from_pandas(df, ...)    # requires pandas
 ```
 
 ## Coverage bar
 
 ```python
-cb = ts.coverage_bar()  # CoverageBar — renders as SVG in Jupyter, Unicode blocks in terminal
+cb = ts.coverage_bar()   # CoverageBar — renders as SVG in Jupyter, Unicode blocks in terminal
 ```
 
 ## Versioned series
@@ -100,13 +98,11 @@ cb = ts.coverage_bar()  # CoverageBar — renders as SVG in Jupyter, Unicode blo
 import pandas as pd
 from timedatamodel import TimeSeries, Frequency
 
-df = pd.DataFrame(
-    {
-        "knowledge_time": pd.date_range("2024-01-01", periods=24, freq="h", tz="UTC"),
-        "valid_time": pd.date_range("2024-01-02", periods=24, freq="h", tz="UTC"),
-        "value": [float(i) for i in range(24)],
-    }
-)
+df = pd.DataFrame({
+    "knowledge_time": pd.date_range("2024-01-01", periods=24, freq="h", tz="UTC"),
+    "valid_time":     pd.date_range("2024-01-02", periods=24, freq="h", tz="UTC"),
+    "value":          [float(i) for i in range(24)],
+})
 
 ts = TimeSeries.from_pandas(
     df,
